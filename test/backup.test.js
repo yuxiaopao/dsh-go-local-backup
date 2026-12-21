@@ -20,6 +20,23 @@ function temp(t) {
   t.after(() => fs.rmSync(dir, { force: true, recursive: true }))
   return dir
 }
+function timer() {
+  let next,
+    time = Date.now()
+  return {
+    now: () => time,
+    after(ms, fn) {
+      next = async () => {
+        time += ms
+        await fn()
+      }
+      return () => {
+        next = null
+      }
+    },
+    next: () => next(),
+  }
+}
 const step = () => {}
 const put = (dir, file, text) => atomic(dir, file, Buffer.from(text))
 const get = (dir, file) => fs.readFileSync(locate(dir, file), 'utf8')
@@ -261,7 +278,7 @@ test('public, forked, swapped, or foreign repositories never receive a blob', as
     assert.equal(writes, 0)
   }
 })
-test('a new account only creates its own private repo after a backup tap; a lost binding never recreates it', async () => {
+test('private repository creation is restricted to backup; a lost binding never recreates it', async () => {
   const user = { id: 11, login: 'demo' }
   let repo = null
   const writes = []
@@ -294,13 +311,15 @@ test('a new account only creates its own private repo after a backup tap; a lost
   assert.equal(await api.connect({ repoId: 22 }), true)
   assert.equal(writes.length, 2)
 })
-test('controller login, backup, versions, chat-only preview, confirm and undo', async (t) => {
+test('controller login, automatic backup, versions, chat-only preview, confirm and undo', async (t) => {
   const root = temp(t),
     api = mock(),
+    clock = timer(),
     c = controller(
       root,
       () => api,
       async () => 'fixture-local-token',
+      clock,
     )
   t.after(() => c.close())
   const data = () => {
@@ -326,14 +345,13 @@ test('controller login, backup, versions, chat-only preview, confirm and undo', 
   assert.equal(fs.statSync(locate(root, privateRoot + '/config.json')).mode & 0o777, 0o600)
   put(root, session, 'sample')
   put(root, 'AGENTS.md', 'example')
-  await tap('backup')
+  await clock.next()
   assert(load(root).lastBackup)
   await tap('refresh')
   assert(JSON.stringify(data()).includes(api.versions[0].sha.slice(0, 7)))
-  await tap('scope')
-  await tap('toggleScope', { key: 'files' })
-  await tap('saveScope')
-  assert(!load(root).scope.includes('files'))
+  assert.equal(c.panel.actions.scope, undefined)
+  assert.equal(c.panel.actions.backup, undefined)
+  assert.equal(load(root).auto.mode, 'on')
   fs.unlinkSync(locate(root, session))
   await tap('restore')
   await tap('choose', find('choose'))
