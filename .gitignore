@@ -1,0 +1,15 @@
+node_modules/
+backup-repo/
+backup-secrets/
+restore-snapshots/
+*.log
+*.tgz
+*.zip
+.env*
+*.key
+*.pem
+.credentials*
+.DS_Store
+coverage/
+restore-test-*/
+partial-v2/

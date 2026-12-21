@@ -1,0 +1,55 @@
+{
+  "name": "local-backup",
+  "version": "0.2.0",
+  "description": "DSH Go 原生 GitHub 备份中心 · 按类备份、预览与撤销",
+  "private": true,
+  "files": [
+    "lib/*.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "GitHub 备份",
+      "en": "GitHub Backup"
+    },
+    "icon": "archive",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "backup-now",
+          "label": "备份",
+          "icon": "cloud"
+        }
+      ],
+      "panels": [
+        {
+          "id": "backup-center",
+          "title": "备份中心",
+          "icon": "archive",
+          "placement": [
+            "features",
+            "session.tab"
+          ]
+        }
+      ]
+    }
+  }
+}
