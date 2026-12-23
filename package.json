@@ -1,6 +1,6 @@
 {
   "name": "local-backup",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "DSH Go 原生 GitHub 备份中心 · 自动备份全部五类数据、换机恢复与撤销",
   "private": true,
   "files": [
@@ -22,7 +22,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
   },
   "dshGo": {
     "v": 1,

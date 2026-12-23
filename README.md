@@ -2,7 +2,7 @@
 
 **登录一次，日常不用点备份，也不用勾选类别。** Android 本机引擎会自动检查聊天、附件、模型列表、插件和重要记录，有变化就备份到**你自己名下的 GitHub 私密仓库**。换机或重装时，先保护原来的云端版本，恢复前展示将新增、更新和跳过的文件数。
 
-**[下载 Android 插件包 0.3.0](https://github.com/yuxiaopao/dsh-go-local-backup/releases/download/v0.3.0/local-backup-0.3.0.tgz)**　·　[手机上手图](https://github.com/yuxiaopao/dsh-go-local-backup/blob/main/docs/quickstart.png)　·　[版本与校验值](https://github.com/yuxiaopao/dsh-go-local-backup/releases/tag/v0.3.0)　·　[多平台计划](docs/platforms.md)
+**[下载 Android 插件包 0.3.1](https://github.com/yuxiaopao/dsh-go-local-backup/releases/download/v0.3.1/local-backup-0.3.1.tgz)**　·　[手机上手图](https://github.com/yuxiaopao/dsh-go-local-backup/blob/main/docs/quickstart.png)　·　[版本与校验值](https://github.com/yuxiaopao/dsh-go-local-backup/releases/tag/v0.3.1)　·　[多平台计划](docs/platforms.md)
 
 ## 手机安装（不用写代码）
 
@@ -14,6 +14,8 @@
 **其他人安装也用同一个公开链接。** 插件只连接当前账号的 `账号名/dsh-backup`。没有仓库时，第一次自动备份会创建私密仓库；同名公开仓库、复刻仓库或所有者不匹配会停止操作。
 
 **从旧版升级：** 若看到「旧版已登录」，在原设备点一次 **以本机为备份来源 → 开启自动备份**。这一步只授权一次，之后不再手动发起备份。若已显示「自动备份已开启」，直接正常使用即可。刚重装或换机请先按下方说明恢复。
+
+**兼容性更新：** 插件 0.3.1 支持 DSH 0.2.x 和 0.3.x。本机已出现「插件与 DSH 不兼容」时，安装 0.3.1 后重启本机引擎，让被跳过的插件重新加载。此版本只修正引擎兼容声明；不会重新登录、改写或删除私密备份。
 
 ## 换机、重装：先恢复，再备份
 
@@ -66,7 +68,7 @@ node "${DSH_HOME:-$HOME/.dsh}/skills/dsh-go-plugin/kit/bin/check.mjs" . --load -
 如果使用本机引擎终端，可直接从发布链接安装，和手机导入二选一：
 
 ```sh
-dsh plugin --profile web add https://github.com/yuxiaopao/dsh-go-local-backup/releases/download/v0.3.0/local-backup-0.3.0.tgz --ignore-scripts
+dsh plugin --profile web add https://github.com/yuxiaopao/dsh-go-local-backup/releases/download/v0.3.1/local-backup-0.3.1.tgz --ignore-scripts
 ```
 
 Windows、macOS、iOS 的接入和迁移规则见[多平台计划](docs/platforms.md)，本版没有桌面或 iOS 安装包。
